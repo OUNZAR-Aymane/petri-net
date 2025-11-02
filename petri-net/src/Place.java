@@ -2,16 +2,15 @@ import java.util.ArrayList;
 
 public class Place {
     private PetriNet net;
-    private ArrayList<InArc> InArcs;
-    private ArrayList<OutArc> OutArcs;
+    private ArrayList<InArc> inArcs;
+    private ArrayList<OutArc> outArcs;
     private int numberOfTokens;
 
 
     public Place(int numberOfTokens, PetriNet net) {
-        this.numberOfTokens = numberOfTokens;
         this.net = net;
-        this.InArcs = new ArrayList<InArc>();
-        this.OutArcs = new ArrayList<OutArc>();
+        this.inArcs = new ArrayList<InArc>();
+        this.outArcs = new ArrayList<OutArc>();
         this.numberOfTokens = numberOfTokens;
     }
 
@@ -24,19 +23,19 @@ public class Place {
     }
 
     public ArrayList<InArc> getInArcs(){
-        return this.InArcs;
+        return this.inArcs;
     }
 
     public void addInArc(InArc arc){
-        this.InArcs.add(arc);
+        this.inArcs.add(arc);
     }
 
     public ArrayList<OutArc> getOutArcs(){
-        return this.OutArcs;
+        return this.outArcs;
     }
 
     public void addOutArc(OutArc arc){
-        this.OutArcs.add(arc);
+        this.outArcs.add(arc);
     }
 
     public void addTokens(int tokensToAdd){

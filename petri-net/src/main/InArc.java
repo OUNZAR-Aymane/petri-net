@@ -1,3 +1,5 @@
+package main;
+
 public class InArc extends Arc{
 
     public InArc(PetriNet net, Place place, Transition transition, int weight){

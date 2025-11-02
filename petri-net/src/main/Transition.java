@@ -1,3 +1,5 @@
+package main;
+
 import java.util.ArrayList;
 
 public class Transition {
@@ -42,7 +44,7 @@ public class Transition {
 
     public void fire() {
         if (!isEnabled()) {
-            throw new IllegalStateException("Transition is not enabled");
+            throw new IllegalStateException("main.Transition is not enabled");
         }
         for (OutArc oa : this.outArcs) {
             oa.activate();

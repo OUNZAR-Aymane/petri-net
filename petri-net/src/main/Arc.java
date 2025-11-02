@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+package main;
 
 public abstract class Arc {
     protected PetriNet net;

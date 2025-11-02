@@ -1,3 +1,5 @@
+package main;
+
 public class OutArc extends Arc{
 
     public OutArc(PetriNet net, Place place, Transition transition, int weight){

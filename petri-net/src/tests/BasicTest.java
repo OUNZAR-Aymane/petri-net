@@ -1,3 +1,7 @@
+package tests;
+
+import main.*;
+
 class Main {
     public static void main(String[] args){
         PetriNet net = new PetriNet();
@@ -29,7 +33,7 @@ class Main {
         System.out.println("Initial state correct: " + initialStateCorrect);
 
         // Check arc weights
-        System.out.println("\n=== Arc Weights ===");
+        System.out.println("\n=== main.Arc Weights ===");
         System.out.println("oa1 weight: " + oa1.getWeight()); // Expected: 1 (default)
         System.out.println("oa2 weight: " + oa2.getWeight()); // Expected: 2
         System.out.println("ia1 weight: " + ia1.getWeight()); // Expected: 3
@@ -39,17 +43,17 @@ class Main {
                 && oa2.getWeight() == 2
                 && ia1.getWeight() == 3
                 && ia2.getWeight() == 1;
-        System.out.println("Arc weights correct: " + arcWeightsCorrect);
+        System.out.println("main.Arc weights correct: " + arcWeightsCorrect);
 
         // Check if transition is enabled
-        System.out.println("\n=== Transition State ===");
-        System.out.println("Transition enabled: " + t.isEnabled()); // Expected: true
+        System.out.println("\n=== main.Transition State ===");
+        System.out.println("main.Transition enabled: " + t.isEnabled()); // Expected: true
 
         boolean transitionEnabledCorrect = t.isEnabled() == true;
-        System.out.println("Transition enabled check correct: " + transitionEnabledCorrect);
+        System.out.println("main.Transition enabled check correct: " + transitionEnabledCorrect);
 
         // Fire the transition
-        System.out.println("\n=== Firing Transition ===");
+        System.out.println("\n=== Firing main.Transition ===");
         t.fire();
 
         // Check final state
@@ -67,7 +71,7 @@ class Main {
 
         // Try firing again (should fail)
         System.out.println("\n=== Second Fire Attempt ===");
-        System.out.println("Transition enabled: " + t.isEnabled()); // Expected: false
+        System.out.println("main.Transition enabled: " + t.isEnabled()); // Expected: false
 
         boolean secondCheckCorrect = !t.isEnabled();
         System.out.println("Second enabled check correct: " + secondCheckCorrect);

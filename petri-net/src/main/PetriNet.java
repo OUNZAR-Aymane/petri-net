@@ -1,3 +1,5 @@
+package main;
+
 import java.util.ArrayList;
 
 public class PetriNet {
@@ -23,9 +25,15 @@ public class PetriNet {
     }
 
     public void removePlace(Place place){
+        ArrayList<InArc> inArcsCopy = new ArrayList<InArc>(place.getInArcs());
+        for (InArc ia : inArcsCopy){
+            removeInArc(ia);
+        }
+        ArrayList<OutArc> outArcsCopy = new ArrayList<OutArc>(place.getOutArcs());
+        for (OutArc oa : outArcsCopy){
+            removeOutArc(oa);
+        }
         this.places.remove(place);
-        this.inArcs.removeAll(place.getInArcs());
-        this.outArcs.removeAll(place.getOutArcs());
     }
 
     public Transition addTransition(){
@@ -35,18 +43,28 @@ public class PetriNet {
     }
 
     public void removeTransition(Transition transition){
+        ArrayList<InArc> inArcsCopy = new ArrayList<InArc>(transition.getInArcs());
+        for (InArc ia : inArcsCopy ){
+            removeInArc(ia);
+        }
+        ArrayList<OutArc> outArcsCopy = new ArrayList<OutArc>(transition.getOutArcs());
+        for (OutArc oa : outArcsCopy){
+            removeOutArc(oa);
+        }
         this.transitions.remove(transition);
-        this.inArcs.removeAll(transition.getInArcs());
-        this.outArcs.removeAll(transition.getOutArcs());
     }
 
     public InArc addInArc(Place place, Transition transition){
+        return addInArc(place, transition, 1); // Weight default value is 1 when not specified
+    }
+
+    public InArc addInArc(Place place, Transition transition, int weight){
         for (InArc ia : place.getInArcs()) {
             if (ia.transition == transition) {
-                throw new IllegalArgumentException("InArc between this Place and Transition already exists");
+                throw new IllegalArgumentException("main.InArc between this main.Place and main.Transition already exists");
             }
         }
-        InArc ia = new InArc(this, place, transition);
+        InArc ia = new InArc(this, place, transition, weight);
         this.inArcs.add(ia);
         place.addInArc(ia);
         transition.addInArc(ia);
@@ -54,12 +72,16 @@ public class PetriNet {
     }
 
     public OutArc addOutArc(Place place, Transition transition){
+        return addOutArc(place, transition, 1); // Weight default value is 1 when not specified
+    }
+
+    public OutArc addOutArc(Place place, Transition transition, int weight){
         for (OutArc oa : place.getOutArcs()) {
             if (oa.transition == transition) {
-                throw new IllegalArgumentException("OutArc between this Place and Transition already exists");
+                throw new IllegalArgumentException("main.OutArc between this main.Place and main.Transition already exists");
             }
         }
-        OutArc oa = new OutArc(this, place, transition);
+        OutArc oa = new OutArc(this, place, transition, weight);
         this.outArcs.add(oa);
         place.addOutArc(oa);
         transition.addOutArc(oa);
@@ -77,4 +99,15 @@ public class PetriNet {
         arc.place.getOutArcs().remove(arc);
         arc.transition.getOutArcs().remove(arc);
     }
+/*
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        for (int i=0; i < this.transitions.size(); i++){
+            main.Transition t = transitions.get(i);
+            for (int j=0; j < t.getOutArcs().size(); j++){
+                main.OutArc oa = t.getOutArcs().get(j);
+                sb.append(oa.place.toString());
+            }
+        }
+    }*/
 }

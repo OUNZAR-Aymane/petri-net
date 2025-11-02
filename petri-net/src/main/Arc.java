@@ -6,12 +6,6 @@ public abstract class Arc {
     protected Transition transition;
     protected int weight = 1;
 
-    public Arc(PetriNet net, Place place, Transition transition){
-        this.net = net;
-        this.place = place;
-        this.transition = transition;
-    }
-
     public Arc(PetriNet net, Place place, Transition transition, int weight){
         this.net = net;
         this.place = place;

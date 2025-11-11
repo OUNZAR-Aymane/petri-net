@@ -102,8 +102,7 @@ public class PetriNet implements PetriNetInterface{
     public InArc addInArc(Place place, Transition transition, int weight){
         for (InArc ia : place.getInArcs()) {
             if (ia.transition == transition) {
-                // Maintainer: keep this O(d) check; graph sizes are small. If scaling up, use a map/set.
-                throw new IllegalArgumentException("main.java.InArc between this main.java.Place and main.java.Transition already exists");
+                throw new IllegalArgumentException("An InArc between this Place Transition already exists");
             }
         }
         InArc ia = new InArc(this, place, transition, weight);
@@ -129,8 +128,7 @@ public class PetriNet implements PetriNetInterface{
     public OutArc addOutArc(Place place, Transition transition, int weight){
         for (OutArc oa : place.getOutArcs()) {
             if (oa.transition == transition) {
-                // Maintainer: keep this O(d) check; graph sizes are small. If scaling up, use a map/set.
-                throw new IllegalArgumentException("main.java.OutArc between this main.java.Place and main.java.Transition already exists");
+                throw new IllegalArgumentException("OutArc between this Place and Transition already exists");
             }
         }
         OutArc oa = new OutArc(this, place, transition, weight);
@@ -152,7 +150,7 @@ public class PetriNet implements PetriNetInterface{
         for (OutArc oa : place.getOutArcs()) {
             if (oa.transition == transition) {
                 // Maintainer: keep this O(d) check; graph sizes are small. If scaling up, use a map/set.
-                throw new IllegalArgumentException("main.java.OutArc between this main.java.Place and main.java.Transition already exists");
+                throw new IllegalArgumentException("OutArc between this,Place and Transition already exists");
             }
         }
         InhibitorArc iha = new InhibitorArc(this, place, transition);
@@ -174,7 +172,7 @@ public class PetriNet implements PetriNetInterface{
         for (OutArc oa : place.getOutArcs()) {
             if (oa.transition == transition) {
                 // Maintainer: keep this O(d) check; graph sizes are small. If scaling up, use a map/set.
-                throw new IllegalArgumentException("main.java.OutArc between this main.java.Place and main.java.Transition already exists");
+                throw new IllegalArgumentException("OutArc between this Place and Transition already exists");
             }
         }
         ResetArc ra = new ResetArc(this, place, transition);

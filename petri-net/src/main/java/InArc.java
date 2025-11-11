@@ -23,7 +23,7 @@ public class InArc extends Arc{
      * Adds {@code weight} tokens to the connected place.
      */
     @Override
-    public void activate() {
+    public void trigger() {
         this.place.addTokens(this.weight);
     }
 }

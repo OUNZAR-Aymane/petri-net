@@ -67,5 +67,5 @@ public abstract class Arc {
      * For an {@link OutArc}, tokens are removed from the place (pre-condition side).
      * For an {@link InArc}, tokens are added to the place (post-condition side).
      */
-    public abstract void activate();
+    public abstract void trigger();
 }

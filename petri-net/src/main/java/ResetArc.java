@@ -11,7 +11,7 @@ package main.java;
  * Note: Extends {@link OutArc} to participate in pre-condition checks, but
  * overrides behavior:
  * - {@link #allowsFiring()} is true when the place is non-empty.
- * - {@link #activate()} clears the place instead of removing a fixed weight.
+ * - {@link #trigger()} clears the place instead of removing a fixed weight.
  */
 public class ResetArc extends OutArc{
     /**
@@ -29,7 +29,7 @@ public class ResetArc extends OutArc{
      * Removes all tokens from the connected place.
      */
     @Override
-    public void activate() {
+    public void trigger() {
         this.place.removeTokens(this.place.getNumberOfTokens());
     }
 

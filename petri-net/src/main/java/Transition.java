@@ -86,10 +86,10 @@ public class Transition {
             throw new IllegalStateException("main.java.Transition is not enabled");
         }
         for (OutArc oa : this.outArcs) {
-            oa.activate();
+            oa.trigger();
         }
         for (InArc ia : this.inArcs) {
-            ia.activate();
+            ia.trigger();
         }
     }
 }

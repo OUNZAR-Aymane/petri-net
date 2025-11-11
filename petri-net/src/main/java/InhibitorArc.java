@@ -10,7 +10,7 @@ package main.java;
  *
  * Note: This class extends {@link OutArc} to participate in the pre-condition
  * checks of {@link Transition#isEnabled()}, but overrides the behavior:
- * - {@link #activate()} is a no-op (no consumption).
+ * - {@link #trigger()} is a no-op (no consumption).
  * - {@link #allowsFiring()} returns true only when the place is empty.
  */
 public class InhibitorArc extends OutArc{
@@ -30,7 +30,7 @@ public class InhibitorArc extends OutArc{
      * No consumption occurs for inhibitor arcs.
      */
     @Override
-    public void activate() {}
+    public void trigger() {}
 
     /**
      * Allows firing only when the source place has 0 tokens.

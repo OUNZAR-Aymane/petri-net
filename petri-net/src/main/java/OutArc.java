@@ -23,7 +23,7 @@ public class OutArc extends Arc{
      * Removes {@code weight} tokens from the connected place.
      */
     @Override
-    public void activate() {
+    public void trigger() {
         this.place.removeTokens(this.weight);
     }
 

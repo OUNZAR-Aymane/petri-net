@@ -1,93 +1,137 @@
-# Petri net
+# Petri Net
 
+A minimal, dependency-free Java implementation of a Petri net (Places, Transitions, weighted Arcs) with two test suites. It demonstrates enabling conditions, firing logic, and safe token accounting.
+
+---
+
+## Overview
+- Language: Java (plain JDK; no Maven/Gradle)
+- Packages: `main.java` and `test.java`
+- Entry points:
+  - `test.java.BasicTest` in `petri-net/src/test/java/BasicTest.java` — quick test
+  - `test.java.AdvancedTests` in `petri-net/src/test/java/AdvancedTests.java` — more scenarios
+
+## Core concepts:
+- `Place`: non-negative token container with `addTokens(int)` / `removeTokens(int)`.
+- `Transition`: checks `isEnabled()` and performs `fire()`.
+- Arcs (between `Place` and `Transition`):
+  - `OutArc` (pre-condition): Place → Transition; consumes `weight` tokens on fire.
+  - `InArc` (post-condition): Transition → Place; produces `weight` tokens on fire.
+  - `InhibitorArc` (Specialization of `OutArc`): enabled only when source place has 0 tokens; does not consume.
+  - `ResetArc` (Specialization of `OutArc`): enabled when source place is non-empty; clears all tokens on fire.
+
+---
+
+## How it works
+- Enabling: a transition is enabled iff all its pre-condition arcs allow firing. Implemented in `Transition.isEnabled()`.
+- Firing order (`Transition.fire()`):
+  1. Validate enabled; throw if not.
+  2. Consume across all `OutArc`-type arcs.
+  3. Produce across all `InArc`-type arcs.
+- Invariants and validation:
+  - Arc weights are integers `>= 1`.
+  - Places never become negative; invalid operations throw `IllegalArgumentException`.
+  - Duplicate arcs with the same direction between the same endpoints are rejected.
+
+---
+
+
+## Link with the design (UML) and compliance
+
+The final design specifies:
+
+* the classes **Place**, **Transition**, and **Arc** with strictly positive weights (default = 1) and token encapsulation through `addToken` / `removeToken`;
+* the method `Transition.isEnabled()` verifying fireability based on the required number of tokens, and `Transition.fire()` performing the simulation step;
+* the constraint of **a single arc in the same direction** between a place and a transition;
+* the evolution from an initial model using a boolean “direction” field to a **hierarchy** `Arc → InArc / OutArc` in order to avoid scattered conditional logic and facilitate extension.
+
+## Implementation compliance
+
+* **Arc hierarchy**: the implementation provides `InArc` and `OutArc` that redefine activation behavior (token removal/addition); the transition iterates over its arcs without knowing their concrete type → **compliant** with the described object-oriented model.
+
+* **Arc weights**: weights are strictly positive and default to 1; arc-creation overloads without explicit weight apply this default value.
+
+* **Fireability and firing**: `isEnabled()` checks token/weight adequacy on input places before `fire()`; `fire()` then performs the sequence “remove tokens on input arcs → add tokens on output arcs”.
+
+* **Arc uniqueness**: arc creation checks for the absence of duplicates between the same place and transition **in the same direction**.
+
+* **Token encapsulation**: token modification is strictly performed through `Place.addToken(int)` / `removeToken(int)`, preventing negative token counts (exceptions).
+
+## Deviations / extensions compared to the original design
+
+**Additional arc types**:
+The implementation introduces `InhibitorArc` (zero-test arc: blocks firing if the source place contains ≥ weight tokens) and `ResetArc` (reset arc: clears all tokens from the source place when firing).
+These arc types were mentioned as potential extensions and justify the choice of an extensible arc hierarchy.
+
+**Facade interface**:
+`PetriNetInterface` provides methods for creating and removing elements to control how `PetriNet` is used (convenience + invariants).
+
+---
 
 
 ## Getting started
+Requirements:
+- JDK installed and on PATH (Windows, macOS, or Linux)
+- Optional: IntelliJ IDEA or any Java-capable IDE
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Option A — IntelliJ IDEA
+1) Open the project root `petri-net`.
+2) Ensure a JDK is configured (File → Project Structure → SDKs).
+3) Run:
+   - `test.java.BasicTest` (file `petri-net/src/test/java/BasicTest.java`)
+   - `test.java.AdvancedTests` (file `petri-net/src/test/java/AdvancedTests.java`)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
+Option B — Command line
+Windows PowerShell:
 ```
-cd existing_repo
-git remote add origin https://gitlab-df.imt-atlantique.fr/mapd/petri-net.git
-git branch -M main
-git push -uf origin main
+# Compile to .\out\classes
+New-Item -ItemType Directory -Force -Path .\out\classes | Out-Null
+javac -d .\out\classes .\petri-net\src\main\java\*.java .\petri-net\src\test\java\*.java
+
+# Run
+java -cp .\out\classes test.java.BasicTest
+java -cp .\out\classes test.java.AdvancedTests
+```
+macOS/Linux:
+```
+mkdir -p out/classes
+javac -d out/classes petri-net/src/main/java/*.java petri-net/src/test/java/*.java
+java -cp out/classes test.java.BasicTest
+java -cp out/classes test.java.AdvancedTests
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab-df.imt-atlantique.fr/mapd/petri-net/-/settings/integrations)
+## Project structure
+```
+petri-net/
+├─ README.md
+├─ out/                       # Build output (created by IDE/commands); safe to delete
+├─ petri-net.iml              # IDE project file
+├─ petri-net/
+│  ├─ petri-net.iml           # Module file
+│  └─ src/
+│     ├─ main/
+│     │  └─ java/              # Engine classes (package main.java)
+│     │     ├─ Arc.java
+│     │     ├─ InArc.java
+│     │     ├─ OutArc.java
+│     │     ├─ InhibitorArc.java
+│     │     ├─ ResetArc.java
+│     │     ├─ PetriNet.java
+│     │     ├─ PetriNetInterface.java
+│     │     ├─ Place.java
+│     │     └─ Transition.java
+│     └─ test/
+│        └─ java/              # Console-based drivers (package test.java)
+│           ├─ AdvancedTests.java  # class test.java.AdvancedTests (with main)
+│           └─ BasicTest.java      # class test.java.BasicTest (with main)
+```
 
-## Collaborate with your team
+---
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Notes
+- `PetriNet` implements `PetriNetInterface` and provides factory methods for nodes and arcs (default weight 1 overloads included).
+- Removing a place/transition first detaches incident arcs to avoid concurrent modification.
+- Exceptions: `IllegalArgumentException` for invalid inputs, `IllegalStateException` for firing when not enabled.
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

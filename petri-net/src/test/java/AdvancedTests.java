@@ -1,6 +1,6 @@
-package tests;
+package test.java;
 
-import main.*;
+import main.java.*;
 
 class AdvancedTests {
     private static int testsPassed = 0;
@@ -15,7 +15,7 @@ class AdvancedTests {
         testArcWeightsAndTokenFlow();
         testPlaceValidation();
         testArcValidation();
-        testTransitionFiring();
+        testFiringLogicGroup();
         testRemoveMethods();
         testWeightValidation();
 
@@ -262,6 +262,88 @@ class AdvancedTests {
         ia.setWeight(5);
         assertTrue("setWeight updates weight correctly", ia.getWeight() == 5);
 
+        System.out.println();
+    }
+
+    private static void testInhibitorArcBehavior() {
+        System.out.println("=== Test Group: InhibitorArc Behavior ===");
+
+        PetriNet net = new PetriNet();
+        Place p = net.addPlace(0); // inhibitor source
+        Place sink = net.addPlace(0); // to observe production
+        Transition t = net.addTransition();
+
+        // Create an InhibitorArc via PetriNet API
+        InhibitorArc inh = net.addInhibitorArc(p, t);
+
+        // Add a post-condition to observe that firing occurs only when inhibitor allows
+        InArc ia = net.addInArc(sink, t, 2);
+
+        // With 0 tokens, inhibitor allows and transition is enabled
+        assertTrue("InhibitorArc allows when source has 0 tokens", inh.allowsFiring());
+        assertTrue("Transition enabled with inhibitor condition satisfied", t.isEnabled());
+
+        t.fire();
+        assertTrue("InhibitorArc does not change source tokens on fire", p.getNumberOfTokens() == 0);
+        assertTrue("Post place received tokens when inhibitor allowed fire", sink.getNumberOfTokens() == 2);
+
+        // Now place has tokens; inhibitor should block firing
+        p.addTokens(1);
+        assertTrue("InhibitorArc blocks when source has tokens", !inh.allowsFiring());
+        assertTrue("Transition disabled when inhibitor condition not satisfied", !t.isEnabled());
+
+        assertException(
+                "Firing disabled transition with inhibitor throws exception",
+                t::fire,
+                IllegalStateException.class
+        );
+
+        System.out.println();
+    }
+
+    private static void testResetArcBehavior() {
+        System.out.println("=== Test Group: ResetArc Behavior ===");
+
+        PetriNet net = new PetriNet();
+        Place p = net.addPlace(5); // reset source
+        Place sink = net.addPlace(1); // to observe production
+        Transition t = net.addTransition();
+
+        // Create a ResetArc via PetriNet API
+        ResetArc reset = net.addResetArc(p, t);
+
+        // Add a post-condition to observe production after reset consumption
+        InArc ia = net.addInArc(sink, t, 3);
+
+        // With tokens present, reset arc allows; firing should clear all tokens from p, then add to sink
+        assertTrue("ResetArc allows when source has >= 1 token", reset.allowsFiring());
+        assertTrue("Transition enabled with reset arc when source has tokens", t.isEnabled());
+
+        t.fire();
+        assertTrue("ResetArc clears all tokens from source on fire", p.getNumberOfTokens() == 0);
+        assertTrue("Post place received tokens after reset fire", sink.getNumberOfTokens() == 4); // 1 + 3
+
+        // Now with 0 tokens, reset arc should block
+        assertTrue("ResetArc blocks when source has 0 tokens", !reset.allowsFiring());
+        assertTrue("Transition disabled with reset arc when source has 0 tokens", !t.isEnabled());
+
+        assertException(
+                "Firing disabled transition with reset arc throws exception",
+                t::fire,
+                IllegalStateException.class
+        );
+
+        System.out.println();
+    }
+
+    private static void testFiringLogicGroup() {
+        System.out.println("=== Test Group: Firing Logic ===");
+        System.out.println("--- Subgroup: Standard OutArc firing ---");
+        testTransitionFiring();
+        System.out.println("--- Subgroup: InhibitorArc firing ---");
+        testInhibitorArcBehavior();
+        System.out.println("--- Subgroup: ResetArc firing ---");
+        testResetArcBehavior();
         System.out.println();
     }
 

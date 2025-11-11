@@ -23,6 +23,7 @@ public abstract class Arc {
     protected Transition transition;
     /** Strictly positive multiplicity of token movement. */
     protected int weight;
+    protected static int DEFAULT_WEIGHT = 1;
 
     /**
      * Creates an arc instance.

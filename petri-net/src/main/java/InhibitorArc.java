@@ -23,7 +23,7 @@ public class InhibitorArc extends OutArc{
      * @param transition target transition (must be non-null)
      */
     public InhibitorArc(PetriNet net, Place place, Transition transition){
-        super(net, place, transition, 1);
+        super(net, place, transition, DEFAULT_WEIGHT);
     }
 
     /**

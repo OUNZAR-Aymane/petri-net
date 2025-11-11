@@ -90,7 +90,7 @@ public class PetriNet implements PetriNetInterface{
      * Adds a post-condition arc with default weight 1.
      */
     public InArc addInArc(Place place, Transition transition){
-        return addInArc(place, transition, 1); // Weight default value is 1 when not specified
+        return addInArc(place, transition, Arc.DEFAULT_WEIGHT); // Weight default value is 1 when not specified
     }
 
     /**
@@ -117,7 +117,7 @@ public class PetriNet implements PetriNetInterface{
      * Adds a pre-condition arc with default weight 1.
      */
     public OutArc addOutArc(Place place, Transition transition){
-        return addOutArc(place, transition, 1); // Weight default value is 1 when not specified
+        return addOutArc(place, transition, Arc.DEFAULT_WEIGHT); // Weight default value is 1 when not specified
     }
 
     /**

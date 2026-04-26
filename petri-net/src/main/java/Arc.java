@@ -5,7 +5,7 @@ package main.java;
  * <p>
  * An arc has a strictly positive integer {@code weight} that represents the number of tokens
  * consumed from or produced into the connected {@link Place} when the owning {@link Transition}
- * fires. Concrete subclasses define the direction and actual behavior in {@link #activate()}.
+ * fires. Concrete subclasses define the direction and actual behavior in {@link #trigger()}.
  * Special pre-condition arcs such as {@link InhibitorArc} and {@link ResetArc} customize the
  * enabling and activation semantics while still fitting into the same pre-/post-condition model.
  * </p>

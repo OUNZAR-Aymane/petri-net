@@ -2,7 +2,7 @@ package main.java;
 
 /**
  * Post-condition arc from a {@link Transition} to a {@link Place}.
- * When activated, it adds {@code weight} tokens to the target place.
+ * When triggered, it adds {@code weight} tokens to the target place.
  */
 public class InArc extends Arc{
 

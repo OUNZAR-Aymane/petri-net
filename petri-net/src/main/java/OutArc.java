@@ -2,7 +2,7 @@ package main.java;
 
 /**
  * Pre-condition arc from a {@link Place} to a {@link Transition}.
- * When activated, it removes {@code weight} tokens from the source place.
+ * When triggered, it removes {@code weight} tokens from the source place.
  */
 public class OutArc extends Arc{
 

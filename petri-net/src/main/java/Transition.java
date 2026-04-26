@@ -12,7 +12,7 @@ import java.util.ArrayList;
  * - Reset allows firing when non-empty and will clear the source place on activation.
  * </p>
  * <p>
- * Firing order: first consume/activate along all {@link OutArc} in iteration order, then
+ * Firing order: first consume/trigger along all {@link OutArc} in iteration order, then
  * produce along all {@link InArc}. This ordering prevents production from affecting
  * the enabling check or allowing re-entrancy within a single firing.
  * </p>

@@ -47,7 +47,7 @@ The final design specifies:
 
 ## Implementation compliance
 
-* **Arc hierarchy**: the implementation provides `InArc` and `OutArc` that redefine activation behavior (token removal/addition); the transition iterates over its arcs without knowing their concrete type → **compliant** with the described object-oriented model.
+* **Arc hierarchy**: the implementation provides `InArc` and `OutArc` that redefine triggering behavior (token removal/addition); the transition iterates over its arcs without knowing their concrete type → **compliant** with the described object-oriented model.
 
 * **Arc weights**: weights are strictly positive and default to 1; arc-creation overloads without explicit weight apply this default value.
 
